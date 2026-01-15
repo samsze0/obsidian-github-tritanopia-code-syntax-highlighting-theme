@@ -1,0 +1,111 @@
+/*
+Syntax highlighting: GitHub Tritanopia Theme
+Accessibility-focused theme for users with tritanopia (blue-yellow color blindness)
+Supports both light and dark modes
+*/
+
+/* Light theme colors (tritanopia-friendly) */
+body.theme-light {
+    --code-background: #ffffff;
+    --code-white-space: nowrap;
+    --code-size: 13px;
+    --code-normal: #1f2328;
+    --code-comment: #656d76;
+    --code-function: #8250df;
+    --code-important: #cf222e;
+    --code-keyword: #cf222e;
+    --code-operator: #0969da;
+    --code-property: #0969da;
+    --code-punctuation: #1f2328;
+    --code-string: #0a3069;
+    --code-tag: #116329;
+    --code-value: #8250df;
+}
+
+/* Dark theme colors (tritanopia-friendly) */
+body.theme-dark {
+    --code-background: #0d1117;
+    --code-white-space: nowrap;
+    --code-size: 13px;
+    --code-normal: #e6edf3;
+    --code-comment: #8b949e;
+    --code-function: #d2a8ff;
+    --code-important: #ff7b72;
+    --code-keyword: #ff7b72;
+    --code-operator: #79c0ff;
+    --code-property: #79c0ff;
+    --code-punctuation: #e6edf3;
+    --code-string: #a5d6ff;
+    --code-tag: #7ee787;
+    --code-value: #d2a8ff;
+}
+
+/* Fallback for systems without explicit theme class */
+body:not(.theme-light):not(.theme-dark) {
+    --code-background: #0d1117;
+    --code-white-space: nowrap;
+    --code-size: 13px;
+    --code-normal: #e6edf3;
+    --code-comment: #8b949e;
+    --code-function: #d2a8ff;
+    --code-important: #ff7b72;
+    --code-keyword: #ff7b72;
+    --code-operator: #79c0ff;
+    --code-property: #79c0ff;
+    --code-punctuation: #e6edf3;
+    --code-string: #a5d6ff;
+    --code-tag: #7ee787;
+    --code-value: #d2a8ff;
+}
+
+/* Alternative theme detection using prefers-color-scheme */
+@media (prefers-color-scheme: light) {
+    body:not(.theme-dark) {
+        --code-background: #ffffff;
+        --code-normal: #1f2328;
+        --code-comment: #656d76;
+        --code-function: #8250df;
+        --code-important: #cf222e;
+        --code-keyword: #cf222e;
+        --code-operator: #0969da;
+        --code-property: #0969da;
+        --code-punctuation: #1f2328;
+        --code-string: #0a3069;
+        --code-tag: #116329;
+        --code-value: #8250df;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body:not(.theme-light) {
+        --code-background: #0d1117;
+        --code-normal: #e6edf3;
+        --code-comment: #8b949e;
+        --code-function: #d2a8ff;
+        --code-important: #ff7b72;
+        --code-keyword: #ff7b72;
+        --code-operator: #79c0ff;
+        --code-property: #79c0ff;
+        --code-punctuation: #e6edf3;
+        --code-string: #a5d6ff;
+        --code-tag: #7ee787;
+        --code-value: #d2a8ff;
+    }
+}
+
+/* Specific token styling */
+.markdown-preview-view .token.hexcode.color {
+    color: var(--code-string);
+}
+
+.markdown-preview-view .token.selector {
+    color: var(--code-tag);
+}
+
+.markdown-preview-view .token.class-name {
+    color: var(--code-function);
+}
+
+.markdown-preview-view .token.console {
+    color: var(--code-normal);
+}
